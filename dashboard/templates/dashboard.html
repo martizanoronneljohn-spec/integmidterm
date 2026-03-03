@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <h2>Student Scores</h2>
+
+    <canvas id="scoreChart"></canvas>
+
+    {{ names|json_script:"names-data" }}
+    {{ scores|json_script:"scores-data" }}
+
+    <script>
+        const names = JSON.parse(document.getElementById("names-data").textContent);
+        const scores = JSON.parse(document.getElementById("scores-data").textContent);
+
+        const ctx = document.getElementById('scoreChart');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: names,
+                datasets: [{
+                    label: 'Scores',
+                    data: scores,
+                    borderWidth: 2
+                }]
+            }
+        });
+    </script>
+
+    <h3>Exam Details</h3>
+
+    <table border="1">
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Exam Date</th>
+            <th>Score</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.student_name }}</td>
+            <td>{{ record.subject_name }}</td>
+            <td>{{ record.exam_date }}</td>
+            <td>{{ record.score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
